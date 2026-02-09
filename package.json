@@ -1,0 +1,13 @@
+{
+  "name": "wacbot",
+  "version": "1.0.0",
+  "description": "Minimalistyczny frontend dla rodziny silników WaC z trybami botów i statystykami.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

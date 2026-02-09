@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WaC • Warcaby Core</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Warcaby Core · WaC 0.5–1.0 max</p>
+          <h1>Silnik, który rozrywa każdą planszę.</h1>
+          <p class="lead">
+            Minimalistyczny, ale potężny interfejs do rodziny WaC. Wybierz tryb gry,
+            skonfiguruj bota i obserwuj jak algorytmy zderzają się w 64 polach.
+          </p>
+          <div class="pill-row">
+            <span>Bitboardy 64-bit</span>
+            <span>Alpha-Beta + LMR</span>
+            <span>Neural PPO</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card__title">Tryby Rozgrywki</div>
+          <div class="hero-card__content">
+            <button class="mode-btn" data-mode="player-vs-bot">Ty vs Bot</button>
+            <button class="mode-btn" data-mode="bot-vs-bot-hidden">
+              Bot vs Bot (tajemnica)
+            </button>
+            <button class="mode-btn" data-mode="bot-vs-bot">
+              Bot vs Bot (wybór)
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel">
+          <h2>Konfiguracja</h2>
+          <div class="form-grid">
+            <label>
+              Tryb gry
+              <select id="modeSelect">
+                <option value="player-vs-bot">Ty vs Bot</option>
+                <option value="bot-vs-bot-hidden">Bot vs Bot (tajemnica)</option>
+                <option value="bot-vs-bot">Bot vs Bot (wybór)</option>
+              </select>
+            </label>
+            <label>
+              Bot A
+              <select id="botASelect">
+                <option value="WaC 1.0-max">WaC 1.0-max</option>
+                <option value="WaC 1.0">WaC 1.0</option>
+                <option value="WaC 0.5-all">WaC 0.5-all</option>
+              </select>
+            </label>
+            <label>
+              Bot B
+              <select id="botBSelect">
+                <option value="WaC 1.0-max">WaC 1.0-max</option>
+                <option value="WaC 1.0" selected>WaC 1.0</option>
+                <option value="WaC 0.5-all">WaC 0.5-all</option>
+              </select>
+            </label>
+            <label>
+              Trudność bota
+              <input id="difficultyRange" type="range" min="1" max="5" value="3" />
+              <span id="difficultyLabel">Średnia</span>
+            </label>
+          </div>
+          <div class="action-row">
+            <button id="startGame" class="primary">Start</button>
+            <button id="resetGame">Reset</button>
+          </div>
+          <div class="helper">
+            <h3>Zasady w tym demo</h3>
+            <ul>
+              <li>Pionki biją tylko do przodu, królówki poruszają się o jedno pole na skos.</li>
+              <li>Wielokrotne bicie jest możliwe (podwójne, potrójne...).</li>
+              <li>Bicie nie jest obowiązkowe — jeśli przegapisz, ruch przepada.</li>
+              <li>Ruch bota trwa maksymalnie 5 sekund na najwyższej trudności.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel board-panel">
+          <div class="board-header">
+            <div>
+              <h2>Plansza</h2>
+              <p id="statusText">Wybierz tryb i rozpocznij partię.</p>
+            </div>
+            <div class="turn-indicator" id="turnIndicator">—</div>
+          </div>
+          <div id="board" class="board"></div>
+          <div class="sound-toggle">
+            <label>
+              <input type="checkbox" id="soundToggle" checked />
+              Dźwięki ruchu i bicia
+            </label>
+          </div>
+        </section>
+
+        <section class="panel stats-panel">
+          <h2>Statystyki botów</h2>
+          <div id="statsContent" class="stats-content">Ładowanie statystyk...</div>
+          <button id="refreshStats">Odśwież</button>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          WaC to demonstracja architektury silników warcabowych: bitboardy, heurystyki i
+          sieci neuronowe. UI umożliwia szybkie testy oraz śledzenie wyników botów.
+        </p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
